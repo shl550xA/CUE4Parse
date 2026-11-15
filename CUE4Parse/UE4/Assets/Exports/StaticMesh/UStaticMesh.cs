@@ -196,7 +196,7 @@ public class UStaticMesh : UObject
             {
                 GAME_DeadIsland2 => new FDeadIsland2StaticMeshRenderData(Ar),
                 GAME_DeltaForce => new FDeltaForceStaticMeshRenderData(Ar),
-                GAME_GameForPeace => new GFPStaticMeshRenderData(Ar, GetOrDefault<bool>("bIsStreamable")),
+                GAME_GameForPeace or GAME_PUBGMobile => new GFPStaticMeshRenderData(Ar, GetOrDefault<bool>("bIsStreamable")),
                 GAME_WeHappyFew => new GFPStaticMeshRenderData(Ar, true),
                 _ => new FStaticMeshRenderData(Ar)
             };

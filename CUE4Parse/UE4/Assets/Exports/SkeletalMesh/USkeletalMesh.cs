@@ -94,7 +94,7 @@ public partial class USkeletalMesh : USkinnedAsset, IAssetUserData
         {
             LODModels = Ar.Game switch
             {
-                GAME_GameForPeace => GFPSerializeLODModels(Ar),
+                GAME_GameForPeace or GAME_PUBGMobile => GFPSerializeLODModels(Ar),
                 _ => Ar.ReadArray(() => new FStaticLODModel(Ar, bHasVertexColors)),
             };
         }

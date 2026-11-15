@@ -84,7 +84,8 @@ public partial class PakFileReader
             return [];
 
         var alignment = pakEntry.IsEncrypted ? Aes.ALIGN : 1;
-        if (!pakEntry.IsCompressed)
+        // IsCompressed compares sizes, entries that compress to exactly their uncompressed size would be returned still compressed
+        if (pakEntry.CompressionMethod == Compression.CompressionMethod.None)
         {
             var readOffset = offset & ~((long) alignment - 1);
             var dataOffset = checked((int) (offset - readOffset));

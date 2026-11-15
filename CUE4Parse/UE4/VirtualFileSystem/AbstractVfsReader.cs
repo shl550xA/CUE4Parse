@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using CUE4Parse.FileProvider.Objects;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Readers;
@@ -75,6 +76,14 @@ namespace CUE4Parse.UE4.VirtualFileSystem
         private void VerifyReadOrder()
         {
             ReadOrder = GetPakOrderFromPakFilePath();
+            if (Game is GAME_PUBGMobile)
+            {
+                // paks with a higher trailing build number patch earlier ones, obb paks have none and keep the base order
+                var build = Regex.Match(Name, @"_\d+\.\d+\.\d+\.(\d+)\.pak$", RegexOptions.IgnoreCase);
+                if (build.Success) ReadOrder += long.Parse(build.Groups[1].Value);
+                return;
+            }
+
             if (!Name.EndsWith("_P.pak", StringComparison.OrdinalIgnoreCase) && !Name.EndsWith("_P.utoc", StringComparison.OrdinalIgnoreCase) && !Name.EndsWith("_P.o.utoc", StringComparison.OrdinalIgnoreCase))
                 return;
 
